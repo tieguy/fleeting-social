@@ -3,6 +3,8 @@
 //
 // @atproto/api is loaded lazily (all facade methods are async) so it stays
 // out of the main bundle for Mastodon-only users.
+import { BLUESKY_SESSION_EXPIRED } from '../load-error';
+
 import {
   CHAT_PROXY_SERVICE,
   CHAT_PROXY_TYPE,
@@ -126,9 +128,12 @@ export function createBlueskyClient({
   let agent = null;
 
   function expiredError() {
-    return new Error(
+    const error = new Error(
       'Your Bluesky session has expired. Please log in to this account again.',
     );
+    // Named, so a page can say why a load failed without reading the text
+    error.code = BLUESKY_SESSION_EXPIRED;
+    return error;
   }
 
   // The session lives on the Fleeting service; the agent only adds the

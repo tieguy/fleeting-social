@@ -84,7 +84,7 @@ msgstr ""
 
 #: src/components/account-info-mini.jsx:57
 #: src/components/account-info.jsx:813
-#: src/components/compose.jsx:2555
+#: src/components/compose.jsx:2620
 #: src/pages/settings.jsx:292
 #: src/utils/visibility-text.jsx:7
 msgid "Followers"
@@ -139,7 +139,7 @@ msgstr "Go to account page"
 #: src/components/timeline.jsx:663
 #: src/components/timeline2.jsx:701
 #: src/pages/dm-thread.jsx:171
-#: src/pages/foryou.jsx:430
+#: src/pages/foryou.jsx:449
 #: src/pages/home.jsx:303
 #: src/pages/messages.jsx:200
 #: src/pages/notifications.jsx:1143
@@ -235,7 +235,7 @@ msgid "Original"
 msgstr ""
 
 #: src/components/account-info.jsx:1077
-#: src/components/status.jsx:2844
+#: src/components/status.jsx:2849
 #: src/pages/account-statuses.jsx:445
 #: src/pages/catchup.jsx:74
 #: src/pages/catchup.jsx:1594
@@ -249,7 +249,7 @@ msgstr ""
 
 #: src/components/account-info.jsx:1082
 #: src/components/quotes-modal.jsx:85
-#: src/components/status.jsx:2849
+#: src/components/status.jsx:2854
 #: src/pages/catchup.jsx:75
 #: src/pages/catchup.jsx:1597
 #: src/pages/year-in-posts.jsx:1400
@@ -280,7 +280,7 @@ msgstr "View post stats"
 #: src/components/collection-add-account.jsx:133
 #: src/components/collection-add-edit.jsx:40
 #: src/components/collection-manage-accounts.jsx:111
-#: src/components/compose.jsx:1246
+#: src/components/compose.jsx:1250
 #: src/components/custom-emojis-modal.jsx:282
 #: src/components/drafts.jsx:57
 #: src/components/edit-profile-sheet.jsx:262
@@ -309,8 +309,8 @@ msgstr "View post stats"
 #: src/components/shortcuts-settings.jsx:264
 #: src/components/shortcuts-settings.jsx:617
 #: src/components/shortcuts-settings.jsx:818
-#: src/components/status.jsx:3467
-#: src/components/status.jsx:3679
+#: src/components/status.jsx:3473
+#: src/components/status.jsx:3685
 #: src/components/translated-bio-sheet.jsx:21
 #: src/pages/accounts.jsx:53
 #: src/pages/catchup.jsx:1731
@@ -385,85 +385,85 @@ msgstr "Create an app password on Bluesky"
 msgid "— tick \"Allow access to your direct messages\" if you want DMs."
 msgstr "— tick \"Allow access to your direct messages\" if you want DMs."
 
-#: src/components/boost-quote-menu.jsx:82
+#: src/components/boost-quote-menu.jsx:87
 #: src/components/status.jsx:751
 msgid "Sorry, your current logged-in server can't interact with this post from another server."
 msgstr "Sorry, your current logged-in server can't interact with this post from another server."
 
-#: src/components/boost-quote-menu.jsx:96
+#: src/components/boost-quote-menu.jsx:101
 #: src/components/drafts.jsx:285
 #: src/components/keyboard-shortcuts-help.jsx:194
 #: src/components/status.jsx:776
-#: src/pages/conversation-thread.jsx:52
+#: src/pages/conversation-thread.jsx:53
 msgid "Quote"
 msgstr ""
 
-#: src/components/boost-quote-menu.jsx:175
+#: src/components/boost-quote-menu.jsx:180
 #: src/components/status.jsx:914
 msgid "post not found on that server"
 msgstr "post not found on that server"
 
-#: src/components/boost-quote-menu.jsx:186
+#: src/components/boost-quote-menu.jsx:195
 msgid "Boosted as @{acctName}"
 msgstr "Boosted as @{acctName}"
 
 #. placeholder {0}: e?.message || e
-#: src/components/boost-quote-menu.jsx:190
+#: src/components/boost-quote-menu.jsx:199
 msgid "Unable to boost as @{acctName}: {0}"
 msgstr "Unable to boost as @{acctName}: {0}"
 
-#: src/components/boost-quote-menu.jsx:215
+#: src/components/boost-quote-menu.jsx:225
 msgid "This post is long, so the card shows only its beginning."
 msgstr "This post is long, so the card shows only its beginning."
 
-#: src/components/boost-quote-menu.jsx:219
+#: src/components/boost-quote-menu.jsx:229
 msgid "Could not render the post"
 msgstr "Could not render the post"
 
-#: src/components/boost-quote-menu.jsx:242
+#: src/components/boost-quote-menu.jsx:252
 msgid "Some media have no descriptions."
 msgstr ""
 
 #. placeholder {0}: rtf.format(-statusMonthsAgo, 'month')
-#: src/components/boost-quote-menu.jsx:249
+#: src/components/boost-quote-menu.jsx:259
 msgid "Old post (<0>{0}</0>)"
 msgstr ""
 
-#: src/components/boost-quote-menu.jsx:272
-#: src/components/status.jsx:1249
-#: src/components/status.jsx:3043
-#: src/pages/foryou.jsx:147
+#: src/components/boost-quote-menu.jsx:282
+#: src/components/status.jsx:1254
+#: src/components/status.jsx:3049
+#: src/pages/foryou.jsx:146
 msgid "Unboost"
 msgstr ""
 
-#: src/components/boost-quote-menu.jsx:272
+#: src/components/boost-quote-menu.jsx:282
 #: src/components/keyboard-shortcuts-help.jsx:186
-#: src/components/status.jsx:3045
-#: src/pages/foryou.jsx:147
+#: src/components/status.jsx:3051
+#: src/pages/foryou.jsx:146
 msgid "Boost"
 msgstr ""
 
-#: src/components/boost-quote-menu.jsx:322
+#: src/components/boost-quote-menu.jsx:334
 msgid "Quote with link"
 msgstr "Quote with link"
 
-#: src/components/boost-quote-menu.jsx:332
+#: src/components/boost-quote-menu.jsx:344
 msgid "Quote without attribution"
 msgstr "Quote without attribution"
 
-#: src/components/boost-quote-menu.jsx:347
+#: src/components/boost-quote-menu.jsx:359
 msgid "Boost as @{acctName}"
 msgstr "Boost as @{acctName}"
 
 #. placeholder {0}: username || acct
-#: src/components/boost-quote-menu.jsx:361
-#: src/components/status.jsx:1846
+#: src/components/boost-quote-menu.jsx:373
+#: src/components/status.jsx:1851
 msgid "Unboosted @{0}'s post"
 msgstr "Unboosted @{0}'s post"
 
 #. placeholder {0}: username || acct
-#: src/components/boost-quote-menu.jsx:362
-#: src/components/status.jsx:1847
+#: src/components/boost-quote-menu.jsx:374
+#: src/components/status.jsx:1852
 msgid "Boosted @{0}'s post"
 msgstr "Boosted @{0}'s post"
 
@@ -509,7 +509,7 @@ msgstr "Search accounts"
 
 #: src/components/collection-add-account.jsx:197
 #: src/components/compose-poll.jsx:80
-#: src/components/compose.jsx:2244
+#: src/components/compose.jsx:2309
 #: src/components/mention-modal.jsx:221
 #: src/components/shortcuts-settings.jsx:749
 #: src/pages/list.jsx:399
@@ -566,7 +566,7 @@ msgid "Mark as sensitive"
 msgstr "Mark as sensitive"
 
 #: src/components/collection-add-edit.jsx:183
-#: src/components/compose.jsx:2543
+#: src/components/compose.jsx:2608
 #: src/pages/collection.jsx:686
 #: src/pages/settings.jsx:286
 #: src/utils/visibility-text.jsx:4
@@ -608,7 +608,7 @@ msgstr "Unable to delete collection."
 #: src/components/edit-profile-sheet.jsx:108
 #: src/components/edit-profile-sheet.jsx:120
 #: src/components/list-add-edit.jsx:188
-#: src/components/status.jsx:1683
+#: src/components/status.jsx:1688
 #: src/pages/filters.jsx:640
 #: src/pages/scheduled-posts.jsx:398
 msgid "Delete…"
@@ -680,7 +680,7 @@ msgid "Posting {0}…"
 msgstr "Posting {0}…"
 
 #: src/components/compose-button.jsx:160
-#: src/compose.jsx:43
+#: src/compose.jsx:49
 msgid "Compose"
 msgstr ""
 
@@ -692,7 +692,7 @@ msgid "Scheduled Posts"
 msgstr "Scheduled Posts"
 
 #: src/components/compose-button.jsx:206
-#: src/components/compose.jsx:2102
+#: src/components/compose.jsx:2167
 msgid "Add to thread"
 msgstr "Add to thread"
 
@@ -755,154 +755,154 @@ msgstr "Schedule post"
 #. placeholder {0}: unsupportedFiles.length
 #. placeholder {1}: unsupportedFiles[0].name
 #. placeholder {2}: lf.format( unsupportedFiles.map((f) => f.name), )
-#: src/components/compose.jsx:369
+#: src/components/compose.jsx:372
 msgid "{0, plural, one {File {1} is not supported.} other {Files {2} are not supported.}}"
 msgstr "{0, plural, one {File {1} is not supported.} other {Files {2} are not supported.}}"
 
-#: src/components/compose.jsx:385
-#: src/components/compose.jsx:2708
+#: src/components/compose.jsx:388
+#: src/components/compose.jsx:2773
 #: src/components/file-picker-input.jsx:47
 msgid "{maxMediaAttachments, plural, one {You can only attach up to 1 file.} other {You can only attach up to # files.}}"
 msgstr ""
 
-#: src/components/compose.jsx:749
+#: src/components/compose.jsx:752
 msgid "You have unsaved changes. Discard this post?"
 msgstr "You have unsaved changes. Discard this post?"
 
-#: src/components/compose.jsx:1149
-#: src/components/compose.jsx:2094
+#: src/components/compose.jsx:1152
+#: src/components/compose.jsx:2159
 msgid "Threads can't be scheduled"
 msgstr "Threads can't be scheduled"
 
-#: src/components/compose.jsx:1226
+#: src/components/compose.jsx:1230
 msgid "Pop out"
 msgstr "Pop out"
 
-#: src/components/compose.jsx:1234
+#: src/components/compose.jsx:1238
 msgid "Minimize"
 msgstr "Minimize"
 
-#: src/components/compose.jsx:1270
+#: src/components/compose.jsx:1274
 msgid "Looks like you closed the parent window."
 msgstr "Looks like you closed the parent window."
 
-#: src/components/compose.jsx:1277
+#: src/components/compose.jsx:1281
 msgid "Looks like you already have a compose field open in the parent window and currently publishing. Please wait for it to be done and try again later."
 msgstr "Looks like you already have a compose field open in the parent window and currently publishing. Please wait for it to be done and try again later."
 
-#: src/components/compose.jsx:1282
+#: src/components/compose.jsx:1286
 msgid "Looks like you already have a compose field open in the parent window. Popping in this window will discard the changes you made in the parent window. Continue?"
 msgstr "Looks like you already have a compose field open in the parent window. Popping in this window will discard the changes you made in the parent window. Continue?"
 
-#: src/components/compose.jsx:1328
+#: src/components/compose.jsx:1333
 msgid "Pop in"
 msgstr "Pop in"
 
 #. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
 #. placeholder {1}: rtf.format(-replyToStatusMonthsAgo, 'month')
-#: src/components/compose.jsx:1338
+#: src/components/compose.jsx:1343
 msgid "Replying to @{0}’s post (<0>{1}</0>)"
 msgstr ""
 
 #. placeholder {0}: replyToStatus.account.acct ? punycode.toUnicode(replyToStatus.account.acct) : replyToStatus.account.username
-#: src/components/compose.jsx:1350
+#: src/components/compose.jsx:1355
 msgid "Replying to @{0}’s post"
 msgstr ""
 
-#: src/components/compose.jsx:1365
+#: src/components/compose.jsx:1370
 msgid "Editing source post"
 msgstr ""
 
-#: src/components/compose.jsx:1390
+#: src/components/compose.jsx:1395
 msgid "The first post can't be empty"
 msgstr "The first post can't be empty"
 
-#: src/components/compose.jsx:1446
+#: src/components/compose.jsx:1451
 msgid "Poll must have at least 2 options"
 msgstr "Poll must have at least 2 options"
 
-#: src/components/compose.jsx:1450
+#: src/components/compose.jsx:1455
 msgid "Some poll choices are empty"
 msgstr "Some poll choices are empty"
 
-#: src/components/compose.jsx:1479
+#: src/components/compose.jsx:1484
 msgid "Thread segments cannot be empty"
 msgstr "Thread segments cannot be empty"
 
-#: src/components/compose.jsx:1483
+#: src/components/compose.jsx:1488
 msgid "Your post is too long for this network — max characters: {effectiveMaxCharacters}"
 msgstr "Your post is too long for this network — max characters: {effectiveMaxCharacters}"
 
-#: src/components/compose.jsx:1487
+#: src/components/compose.jsx:1492
 msgid "Post #{segmentIndex} is too long — max characters: {effectiveMaxCharacters}"
 msgstr "Post #{segmentIndex} is too long — max characters: {effectiveMaxCharacters}"
 
-#: src/components/compose.jsx:1503
+#: src/components/compose.jsx:1508
 msgid "Some media have no descriptions. Continue?"
 msgstr "Some media have no descriptions. Continue?"
 
 #. placeholder {0}: currentAccount.info.acct || currentAccount.info.username
-#: src/components/compose.jsx:1530
+#: src/components/compose.jsx:1535
 msgid "Polls, scheduled posts and non-public visibility can only be posted from @{0} — select that account, or remove those options."
 msgstr "Polls, scheduled posts and non-public visibility can only be posted from @{0} — select that account, or remove those options."
 
-#: src/components/compose.jsx:1581
+#: src/components/compose.jsx:1586
 msgid "Attachment #{i} failed"
 msgstr "Attachment #{i} failed"
 
 #. placeholder {0}: crossStatuses.length
 #. placeholder {1}: crossSegments.length
 #. placeholder {2}: crossError?.message || crossError
-#: src/components/compose.jsx:1813
+#: src/components/compose.jsx:1869
 msgid "Cross-posted {0} of {1} posts to @{acctName} — the rest failed: {2}"
 msgstr "Cross-posted {0} of {1} posts to @{acctName} — the rest failed: {2}"
 
 #. placeholder {0}: crossError?.message || crossError
 #. placeholder {0}: e?.message || e
-#: src/components/compose.jsx:1816
-#: src/components/compose.jsx:1833
+#: src/components/compose.jsx:1872
+#: src/components/compose.jsx:1889
 msgid "Unable to cross-post to @{acctName}: {0}"
 msgstr "Unable to cross-post to @{acctName}: {0}"
 
 #. placeholder {0}: crossStatuses.length
-#: src/components/compose.jsx:1824
+#: src/components/compose.jsx:1880
 msgid "Cross-posted thread ({0} posts) to @{acctName}"
 msgstr "Cross-posted thread ({0} posts) to @{acctName}"
 
-#: src/components/compose.jsx:1825
+#: src/components/compose.jsx:1881
 msgid "Cross-posted to @{acctName}"
 msgstr "Cross-posted to @{acctName}"
 
-#: src/components/compose.jsx:1827
+#: src/components/compose.jsx:1883
 msgid "some attachments skipped"
 msgstr "some attachments skipped"
 
-#: src/components/compose.jsx:1841
+#: src/components/compose.jsx:1897
 msgid "Cross-posting skipped (not supported for polls, scheduled or non-public posts)"
 msgstr "Cross-posting skipped (not supported for polls, scheduled or non-public posts)"
 
-#: src/components/compose.jsx:1868
+#: src/components/compose.jsx:1933
 msgid "Posted {posted} of {total} thread posts. The rest failed ({msg}). Your remaining posts are still here — press \"Retry remaining\"."
 msgstr "Posted {posted} of {total} thread posts. The rest failed ({msg}). Your remaining posts are still here — press \"Retry remaining\"."
 
-#: src/components/compose.jsx:1873
+#: src/components/compose.jsx:1938
 msgid "Thread failed to post. If the connection dropped mid-post, it may have gone through on Bluesky — check your profile before retrying to avoid duplicating the thread. Error: {msg}"
 msgstr "Thread failed to post. If the connection dropped mid-post, it may have gone through on Bluesky — check your profile before retrying to avoid duplicating the thread. Error: {msg}"
 
-#: src/components/compose.jsx:1914
-#: src/components/status.jsx:2573
+#: src/components/compose.jsx:1979
+#: src/components/status.jsx:2578
 #: src/components/timeline.jsx:1070
 msgid "Content warning"
 msgstr ""
 
-#: src/components/compose.jsx:1920
-#: src/components/compose.jsx:2537
-#: src/components/compose.jsx:2581
+#: src/components/compose.jsx:1985
+#: src/components/compose.jsx:2602
+#: src/components/compose.jsx:2646
 msgid "Locked while retrying a partially-posted thread"
 msgstr "Locked while retrying a partially-posted thread"
 
-#: src/components/compose.jsx:1952
-#: src/components/compose.jsx:2159
+#: src/components/compose.jsx:2017
+#: src/components/compose.jsx:2224
 #: src/components/edit-profile-sheet.jsx:692
 #: src/components/import-accounts-selection.jsx:185
 #: src/components/open-link-sheet.jsx:74
@@ -911,122 +911,122 @@ msgstr "Locked while retrying a partially-posted thread"
 msgid "Cancel"
 msgstr ""
 
-#: src/components/compose.jsx:1961
+#: src/components/compose.jsx:2026
 msgid "Post your reply"
 msgstr "Post your reply"
 
-#: src/components/compose.jsx:1963
+#: src/components/compose.jsx:2028
 msgid "Edit your post"
 msgstr "Edit your post"
 
-#: src/components/compose.jsx:1965
+#: src/components/compose.jsx:2030
 msgid "Ask a question"
 msgstr "Ask a question"
 
-#: src/components/compose.jsx:1966
+#: src/components/compose.jsx:2031
 msgid "What are you doing?"
 msgstr "What are you doing?"
 
-#: src/components/compose.jsx:1998
+#: src/components/compose.jsx:2063
 #: src/components/thread-segment-editor.jsx:119
 msgid "Posted"
 msgstr "Posted"
 
-#: src/components/compose.jsx:2046
+#: src/components/compose.jsx:2111
 msgid "Mark media as sensitive"
 msgstr ""
 
-#: src/components/compose.jsx:2139
+#: src/components/compose.jsx:2204
 msgid "Posting on <0/>"
 msgstr "Posting on <0/>"
 
-#: src/components/compose.jsx:2440
+#: src/components/compose.jsx:2505
 msgid "Bluesky limit applied: 300 characters"
 msgstr "Bluesky limit applied: 300 characters"
 
-#: src/components/compose.jsx:2468
+#: src/components/compose.jsx:2533
 #: src/components/quote-settings-sheet.jsx:82
 #: src/components/status.jsx:304
 #: src/pages/settings.jsx:334
 msgid "Anyone can quote"
 msgstr "Anyone can quote"
 
-#: src/components/compose.jsx:2471
+#: src/components/compose.jsx:2536
 #: src/components/quote-settings-sheet.jsx:85
 #: src/components/status.jsx:305
 #: src/pages/settings.jsx:337
 msgid "Your followers can quote"
 msgstr "Your followers can quote"
 
-#: src/components/compose.jsx:2474
+#: src/components/compose.jsx:2539
 #: src/components/quote-settings-sheet.jsx:88
 #: src/components/status.jsx:306
 #: src/pages/settings.jsx:340
 msgid "Only you can quote"
 msgstr "Only you can quote"
 
-#: src/components/compose.jsx:2514
+#: src/components/compose.jsx:2579
 msgid "Quotes can't be embedded in private mentions."
 msgstr "Quotes can't be embedded in private mentions."
 
-#: src/components/compose.jsx:2548
+#: src/components/compose.jsx:2613
 #: src/components/nav-menu.jsx:418
 #: src/components/shortcuts-settings.jsx:185
 #: src/utils/visibility-text.jsx:5
 msgid "Local"
 msgstr ""
 
-#: src/components/compose.jsx:2552
+#: src/components/compose.jsx:2617
 #: src/pages/settings.jsx:289
 #: src/utils/visibility-text.jsx:6
 msgid "Quiet public"
 msgstr "Quiet public"
 
-#: src/components/compose.jsx:2558
-#: src/components/status.jsx:2452
+#: src/components/compose.jsx:2623
+#: src/components/status.jsx:2457
 #: src/utils/visibility-text.jsx:8
 msgid "Private mention"
 msgstr ""
 
-#: src/components/compose.jsx:2621
+#: src/components/compose.jsx:2686
 msgid "Posting {publishProgress}…"
 msgstr "Posting {publishProgress}…"
 
-#: src/components/compose.jsx:2625
+#: src/components/compose.jsx:2690
 msgid "Retry remaining"
 msgstr "Retry remaining"
 
-#: src/components/compose.jsx:2627
+#: src/components/compose.jsx:2692
 msgid "Schedule"
 msgstr "Schedule"
 
-#: src/components/compose.jsx:2629
+#: src/components/compose.jsx:2694
 #: src/components/keyboard-shortcuts-help.jsx:165
 #: src/components/status.jsx:1147
 #: src/components/status.jsx:1196
-#: src/components/status.jsx:2192
-#: src/components/status.jsx:2193
-#: src/components/status.jsx:2995
-#: src/components/status.jsx:3007
-#: src/pages/conversation-thread.jsx:120
-#: src/pages/foryou.jsx:135
+#: src/components/status.jsx:2197
+#: src/components/status.jsx:2198
+#: src/components/status.jsx:3000
+#: src/components/status.jsx:3012
+#: src/pages/conversation-thread.jsx:121
+#: src/pages/foryou.jsx:137
 msgid "Reply"
 msgstr ""
 
-#: src/components/compose.jsx:2631
+#: src/components/compose.jsx:2696
 msgid "Update"
 msgstr "Update"
 
-#: src/components/compose.jsx:2632
+#: src/components/compose.jsx:2697
 msgctxt "Submit button in composer"
 msgid "Post"
 msgstr "Post"
 
-#: src/components/compose.jsx:2720
+#: src/components/compose.jsx:2785
 msgid "Downloading GIF…"
 msgstr "Downloading GIF…"
 
-#: src/components/compose.jsx:2744
+#: src/components/compose.jsx:2809
 msgid "Failed to download GIF"
 msgstr "Failed to download GIF"
 
@@ -1069,7 +1069,7 @@ msgstr "Custom emojis are not available on this server."
 
 #. placeholder {0}: e?.message || e
 #: src/components/dislike-reasons.jsx:36
-#: src/pages/foryou.jsx:120
+#: src/pages/foryou.jsx:122
 msgid "Failed: {0}"
 msgstr "Failed: {0}"
 
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: src/components/drafts.jsx:278
 #: src/pages/catchup.jsx:2108
-#: src/pages/conversations.jsx:75
+#: src/pages/conversations.jsx:76
 msgid "Poll"
 msgstr ""
 
@@ -1209,11 +1209,11 @@ msgstr "Exit"
 #: src/components/media-attachment.jsx:465
 #: src/components/media-modal.jsx:398
 #: src/components/related-actions.jsx:332
-#: src/components/status.jsx:2217
-#: src/components/status.jsx:2234
-#: src/components/status.jsx:2378
-#: src/components/status.jsx:3101
-#: src/components/status.jsx:3104
+#: src/components/status.jsx:2222
+#: src/components/status.jsx:2239
+#: src/components/status.jsx:2383
+#: src/components/status.jsx:3107
+#: src/components/status.jsx:3110
 #: src/pages/account-statuses.jsx:693
 #: src/pages/accounts.jsx:234
 #: src/pages/collection.jsx:284
@@ -1605,9 +1605,9 @@ msgid "<0>Shift</0> + <1>b</1>"
 msgstr ""
 
 #: src/components/keyboard-shortcuts-help.jsx:198
-#: src/components/status.jsx:1274
-#: src/components/status.jsx:3077
-#: src/components/status.jsx:3078
+#: src/components/status.jsx:1279
+#: src/components/status.jsx:3083
+#: src/components/status.jsx:3084
 msgid "Bookmark"
 msgstr ""
 
@@ -1681,6 +1681,42 @@ msgstr ""
 msgid "Posts on this list are hidden from Home/Following"
 msgstr "Posts on this list are hidden from Home/Following"
 
+#: src/components/load-error.jsx:13
+msgid "(HTTP {status})"
+msgstr "(HTTP {status})"
+
+#: src/components/load-error.jsx:21
+msgid "can’t reach the server, a network problem"
+msgstr "can’t reach the server, a network problem"
+
+#: src/components/load-error.jsx:23
+msgid "the server took too long to answer"
+msgstr "the server took too long to answer"
+
+#: src/components/load-error.jsx:25
+msgid "login refused, the session has expired or was revoked"
+msgstr "login refused, the session has expired or was revoked"
+
+#: src/components/load-error.jsx:28
+msgid "the server refused the request"
+msgstr "the server refused the request"
+
+#: src/components/load-error.jsx:30
+msgid "not found on the server"
+msgstr "not found on the server"
+
+#: src/components/load-error.jsx:32
+msgid "rate limited, try again in a little while"
+msgstr "rate limited, try again in a little while"
+
+#: src/components/load-error.jsx:34
+msgid "the server has a problem"
+msgstr "the server has a problem"
+
+#: src/components/load-error.jsx:35
+msgid "unexpected error"
+msgstr "unexpected error"
+
 #. placeholder {0}: mc.keyword
 #. placeholder {1}: instances.length
 #: src/components/main-character-banner.jsx:135
@@ -1743,14 +1779,14 @@ msgid "Media description"
 msgstr ""
 
 #: src/components/media-alt-modal.jsx:67
-#: src/components/status.jsx:1366
-#: src/components/status.jsx:1375
+#: src/components/status.jsx:1371
+#: src/components/status.jsx:1380
 #: src/components/translation-block.jsx:270
 msgid "Translate"
 msgstr ""
 
 #: src/components/media-alt-modal.jsx:78
-#: src/components/status.jsx:1396
+#: src/components/status.jsx:1401
 msgid "Speak"
 msgstr ""
 
@@ -1790,7 +1826,7 @@ msgid "Frame rate too high. Uploading might encounter issues."
 msgstr "Frame rate too high. Uploading might encounter issues."
 
 #: src/components/media-attachment.jsx:401
-#: src/compose.jsx:89
+#: src/compose.jsx:95
 msgid "Error"
 msgstr ""
 
@@ -1875,8 +1911,8 @@ msgstr ""
 
 #: src/components/media-post.jsx:130
 #: src/components/status-compact.jsx:73
-#: src/components/status.jsx:3605
-#: src/components/status.jsx:3683
+#: src/components/status.jsx:3611
+#: src/components/status.jsx:3689
 #: src/components/timeline.jsx:1059
 #: src/pages/catchup.jsx:79
 #: src/pages/catchup.jsx:2052
@@ -1887,23 +1923,24 @@ msgstr ""
 msgid "Open file"
 msgstr "Open file"
 
-#: src/components/modals.jsx:108
+#: src/components/modals.jsx:126
 msgid "Post scheduled"
 msgstr "Post scheduled"
 
-#: src/components/modals.jsx:109
+#: src/components/modals.jsx:127
+#: src/components/modals.jsx:132
 msgid "Post published. Check it out."
 msgstr ""
 
-#: src/components/modals.jsx:111
+#: src/components/modals.jsx:129
 msgid "Reply scheduled"
 msgstr "Reply scheduled"
 
-#: src/components/modals.jsx:112
+#: src/components/modals.jsx:130
 msgid "Reply posted. Check it out."
 msgstr ""
 
-#: src/components/modals.jsx:113
+#: src/components/modals.jsx:131
 msgid "Post updated. Check it out."
 msgstr ""
 
@@ -1973,7 +2010,7 @@ msgstr "Engagement"
 #: src/components/shortcuts-settings.jsx:64
 #: src/components/shortcuts-settings.jsx:171
 #: src/pages/foryou.jsx:212
-#: src/pages/foryou.jsx:406
+#: src/pages/foryou.jsx:425
 msgid "For You"
 msgstr "For You"
 
@@ -2234,8 +2271,8 @@ msgid "[Unknown notification type: {type}]"
 msgstr ""
 
 #: src/components/notification.jsx:498
-#: src/components/status.jsx:1313
-#: src/components/status.jsx:1323
+#: src/components/status.jsx:1318
+#: src/components/status.jsx:1328
 msgid "Boosted/Liked by…"
 msgstr ""
 
@@ -2268,17 +2305,17 @@ msgstr ""
 
 #: src/components/open-link-sheet.jsx:30
 #: src/components/related-actions.jsx:641
-#: src/components/status.jsx:1487
+#: src/components/status.jsx:1492
 #: src/pages/collection.jsx:325
-#: src/pages/conversation-thread.jsx:92
+#: src/pages/conversation-thread.jsx:93
 msgid "Link copied"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:33
 #: src/components/related-actions.jsx:644
-#: src/components/status.jsx:1490
+#: src/components/status.jsx:1495
 #: src/pages/collection.jsx:328
-#: src/pages/conversation-thread.jsx:94
+#: src/pages/conversation-thread.jsx:95
 msgid "Unable to copy link"
 msgstr ""
 
@@ -2290,14 +2327,14 @@ msgstr "Open link?"
 #: src/components/post-embed-modal.jsx:233
 #: src/components/related-actions.jsx:650
 #: src/components/shortcuts-settings.jsx:1192
-#: src/components/status.jsx:1496
+#: src/components/status.jsx:1501
 #: src/pages/collection.jsx:334
 msgid "Copy"
 msgstr ""
 
 #: src/components/open-link-sheet.jsx:82
 #: src/components/related-actions.jsx:671
-#: src/components/status.jsx:1518
+#: src/components/status.jsx:1523
 #: src/pages/collection.jsx:351
 msgid "Share…"
 msgstr ""
@@ -2370,7 +2407,7 @@ msgstr "Show results"
 
 #: src/components/poll.jsx:411
 #: src/components/poll.jsx:413
-#: src/pages/conversations.jsx:200
+#: src/pages/conversations.jsx:205
 #: src/pages/engagement.jsx:105
 #: src/pages/scheduled-posts.jsx:100
 #: src/pages/status.jsx:1583
@@ -2379,7 +2416,7 @@ msgid "Refresh"
 msgstr ""
 
 #: src/components/post-embed-modal.jsx:202
-#: src/components/status.jsx:1531
+#: src/components/status.jsx:1536
 msgid "Embed post"
 msgstr ""
 
@@ -2640,7 +2677,7 @@ msgstr "Search my posts"
 
 #: src/components/related-actions.jsx:665
 #: src/components/shortcuts-settings.jsx:1210
-#: src/components/status.jsx:1512
+#: src/components/status.jsx:1517
 msgid "Sharing doesn't seem to work."
 msgstr ""
 
@@ -3023,7 +3060,7 @@ msgid "Not available in current view mode"
 msgstr ""
 
 #: src/components/shortcuts-settings.jsx:413
-#: src/components/status.jsx:1645
+#: src/components/status.jsx:1650
 #: src/pages/collection.jsx:396
 #: src/pages/list.jsx:205
 msgid "Edit"
@@ -3217,9 +3254,9 @@ msgid "Import/export settings from/to server (Very experimental)"
 msgstr "Import/export settings from/to server (Very experimental)"
 
 #: src/components/status.jsx:373
-#: src/components/status.jsx:3246
-#: src/components/status.jsx:3247
-#: src/components/status.jsx:3248
+#: src/components/status.jsx:3252
+#: src/components/status.jsx:3253
+#: src/components/status.jsx:3254
 msgid "Post unavailable"
 msgstr "Post unavailable"
 
@@ -3285,272 +3322,272 @@ msgstr "{0, plural, other {<0>@{1}</0> first, # others below}}"
 msgid "Only <0>@{0}</0>"
 msgstr "Only <0>@{0}</0>"
 
-#: src/components/status.jsx:1251
-#: src/components/status.jsx:3042
+#: src/components/status.jsx:1256
+#: src/components/status.jsx:3048
 msgid "Boost/Quote…"
 msgstr "Boost/Quote…"
 
-#: src/components/status.jsx:1252
-#: src/components/status.jsx:3042
+#: src/components/status.jsx:1257
+#: src/components/status.jsx:3048
 msgid "Boost…"
 msgstr ""
 
-#: src/components/status.jsx:1264
-#: src/components/status.jsx:2207
-#: src/components/status.jsx:3062
-#: src/pages/conversation-thread.jsx:140
+#: src/components/status.jsx:1269
+#: src/components/status.jsx:2212
+#: src/components/status.jsx:3068
+#: src/pages/conversation-thread.jsx:141
 #: src/pages/foryou.jsx:159
 msgid "Unlike"
 msgstr ""
 
-#: src/components/status.jsx:1265
-#: src/components/status.jsx:2207
-#: src/components/status.jsx:2208
-#: src/components/status.jsx:3062
-#: src/components/status.jsx:3063
-#: src/pages/conversation-thread.jsx:140
+#: src/components/status.jsx:1270
+#: src/components/status.jsx:2212
+#: src/components/status.jsx:2213
+#: src/components/status.jsx:3068
+#: src/components/status.jsx:3069
+#: src/pages/conversation-thread.jsx:141
 #: src/pages/foryou.jsx:159
 msgid "Like"
 msgstr ""
 
-#: src/components/status.jsx:1274
-#: src/components/status.jsx:3077
+#: src/components/status.jsx:1279
+#: src/components/status.jsx:3083
 msgid "Unbookmark"
 msgstr ""
 
-#: src/components/status.jsx:1289
+#: src/components/status.jsx:1294
 msgid "Like as @{acctName}"
 msgstr "Like as @{acctName}"
 
-#: src/components/status.jsx:1298
+#: src/components/status.jsx:1303
 msgid "Reply as @{acctName}"
 msgstr "Reply as @{acctName}"
 
-#: src/components/status.jsx:1334
+#: src/components/status.jsx:1339
 msgid "View Quotes"
 msgstr "View Quotes"
 
-#: src/components/status.jsx:1346
+#: src/components/status.jsx:1351
 msgid "Unwrap quote chain"
 msgstr "Unwrap quote chain"
 
-#: src/components/status.jsx:1413
+#: src/components/status.jsx:1418
 msgid "Post text copied"
 msgstr "Post text copied"
 
-#: src/components/status.jsx:1416
+#: src/components/status.jsx:1421
 msgid "Unable to copy post text"
 msgstr "Unable to copy post text"
 
-#: src/components/status.jsx:1422
+#: src/components/status.jsx:1427
 msgid "Copy post text"
 msgstr "Copy post text"
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1440
+#: src/components/status.jsx:1445
 msgid "View post by <0>@{0}</0>"
 msgstr ""
 
-#: src/components/status.jsx:1461
+#: src/components/status.jsx:1466
 msgid "Show Edit History"
 msgstr ""
 
-#: src/components/status.jsx:1464
+#: src/components/status.jsx:1469
 msgid "Edited: {editedDateText}"
 msgstr ""
 
-#: src/components/status.jsx:1548
+#: src/components/status.jsx:1553
 msgid "Conversation unmuted"
 msgstr ""
 
-#: src/components/status.jsx:1548
+#: src/components/status.jsx:1553
 msgid "Conversation muted"
 msgstr ""
 
-#: src/components/status.jsx:1554
+#: src/components/status.jsx:1559
 msgid "Unable to unmute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1555
+#: src/components/status.jsx:1560
 msgid "Unable to mute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1564
+#: src/components/status.jsx:1569
 msgid "Unmute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1571
+#: src/components/status.jsx:1576
 msgid "Mute conversation"
 msgstr ""
 
-#: src/components/status.jsx:1588
+#: src/components/status.jsx:1593
 msgid "Post unpinned from profile"
 msgstr ""
 
-#: src/components/status.jsx:1589
+#: src/components/status.jsx:1594
 msgid "Post pinned to profile"
 msgstr ""
 
-#: src/components/status.jsx:1594
+#: src/components/status.jsx:1599
 msgid "Unable to unpin post"
 msgstr ""
 
-#: src/components/status.jsx:1594
+#: src/components/status.jsx:1599
 msgid "Unable to pin post"
 msgstr ""
 
-#: src/components/status.jsx:1603
+#: src/components/status.jsx:1608
 msgid "Unpin from profile"
 msgstr ""
 
-#: src/components/status.jsx:1610
+#: src/components/status.jsx:1615
 msgid "Pin to profile"
 msgstr ""
 
-#: src/components/status.jsx:1623
+#: src/components/status.jsx:1628
 #: src/pages/settings.jsx:299
 msgid "Quote settings"
 msgstr "Quote settings"
 
-#: src/components/status.jsx:1656
+#: src/components/status.jsx:1661
 msgid "Delete this post?"
 msgstr ""
 
-#: src/components/status.jsx:1672
+#: src/components/status.jsx:1677
 msgid "Post deleted"
 msgstr ""
 
-#: src/components/status.jsx:1675
+#: src/components/status.jsx:1680
 msgid "Unable to delete post"
 msgstr ""
 
 #. placeholder {0}: username || acct
-#: src/components/status.jsx:1700
+#: src/components/status.jsx:1705
 msgid "Remove my post from <0>@{0}</0>'s post?"
 msgstr "Remove my post from <0>@{0}</0>'s post?"
 
-#: src/components/status.jsx:1722
+#: src/components/status.jsx:1727
 msgid "Quote removed"
 msgstr "Quote removed"
 
-#: src/components/status.jsx:1726
+#: src/components/status.jsx:1731
 msgid "Unable to remove quote"
 msgstr "Unable to remove quote"
 
-#: src/components/status.jsx:1732
+#: src/components/status.jsx:1737
 msgid "Remove quote…"
 msgstr "Remove quote…"
 
-#: src/components/status.jsx:1746
+#: src/components/status.jsx:1751
 msgid "Report post…"
 msgstr ""
 
-#: src/components/status.jsx:2208
-#: src/components/status.jsx:2244
-#: src/components/status.jsx:3063
+#: src/components/status.jsx:2213
+#: src/components/status.jsx:2249
+#: src/components/status.jsx:3069
 msgid "Liked"
 msgstr ""
 
-#: src/components/status.jsx:2241
-#: src/components/status.jsx:3045
+#: src/components/status.jsx:2246
+#: src/components/status.jsx:3051
 msgid "Boosted"
 msgstr ""
 
-#: src/components/status.jsx:2251
-#: src/components/status.jsx:3078
+#: src/components/status.jsx:2256
+#: src/components/status.jsx:3084
 msgid "Bookmarked"
 msgstr ""
 
-#: src/components/status.jsx:2255
+#: src/components/status.jsx:2260
 msgid "Pinned"
 msgstr ""
 
-#: src/components/status.jsx:2324
-#: src/components/status.jsx:2859
+#: src/components/status.jsx:2329
+#: src/components/status.jsx:2864
 msgid "Deleted"
 msgstr ""
 
-#: src/components/status.jsx:2362
-#: src/components/status.jsx:2429
+#: src/components/status.jsx:2367
+#: src/components/status.jsx:2434
 msgid "{repliesCount, plural, one {# reply} other {# replies}}"
 msgstr ""
 
-#: src/components/status.jsx:2374
-#: src/components/status.jsx:2441
-#: src/components/status.jsx:2910
+#: src/components/status.jsx:2379
+#: src/components/status.jsx:2446
+#: src/components/status.jsx:2915
 msgid "Edited"
 msgstr ""
 
-#: src/components/status.jsx:2536
-#: src/components/status.jsx:2598
+#: src/components/status.jsx:2541
+#: src/components/status.jsx:2603
 #: src/pages/collection.jsx:586
 msgid "Show content"
 msgstr ""
 
-#: src/components/status.jsx:2536
-#: src/components/status.jsx:2598
-#: src/components/status.jsx:2705
+#: src/components/status.jsx:2541
+#: src/components/status.jsx:2603
+#: src/components/status.jsx:2710
 msgid "Show less"
 msgstr ""
 
 #. placeholder {0}: filterInfo.titlesStr
 #. placeholder {0}: filterInfo?.titlesStr
-#: src/components/status.jsx:2701
+#: src/components/status.jsx:2706
 #: src/pages/catchup.jsx:2051
 msgid "Filtered: {0}"
 msgstr "Filtered: {0}"
 
-#: src/components/status.jsx:2705
+#: src/components/status.jsx:2710
 msgid "Show media"
 msgstr ""
 
-#: src/components/status.jsx:2996
-#: src/components/status.jsx:3008
+#: src/components/status.jsx:3001
+#: src/components/status.jsx:3013
 msgid "Comments"
 msgstr ""
 
-#: src/components/status.jsx:3244
+#: src/components/status.jsx:3250
 msgid "Post hidden by your filters"
 msgstr "Post hidden by your filters"
 
-#: src/components/status.jsx:3245
+#: src/components/status.jsx:3251
 msgid "Post pending"
 msgstr "Post pending"
 
-#: src/components/status.jsx:3249
+#: src/components/status.jsx:3255
 msgid "Post removed by author"
 msgstr "Post removed by author"
 
-#: src/components/status.jsx:3250
+#: src/components/status.jsx:3256
 msgid "Post hidden because you've blocked @{name}."
 msgstr "Post hidden because you've blocked @{name}."
 
-#: src/components/status.jsx:3252
+#: src/components/status.jsx:3258
 msgid "Post hidden because you've blocked {domain}."
 msgstr "Post hidden because you've blocked {domain}."
 
-#: src/components/status.jsx:3253
+#: src/components/status.jsx:3259
 msgid "Post hidden because you've muted @{name}."
 msgstr "Post hidden because you've muted @{name}."
 
-#: src/components/status.jsx:3327
+#: src/components/status.jsx:3333
 msgid "Show anyway"
 msgstr "Show anyway"
 
-#: src/components/status.jsx:3472
+#: src/components/status.jsx:3478
 msgid "Edit History"
 msgstr ""
 
-#: src/components/status.jsx:3476
+#: src/components/status.jsx:3482
 msgid "Failed to load history"
 msgstr ""
 
-#: src/components/status.jsx:3481
+#: src/components/status.jsx:3487
 msgid "Loading…"
 msgstr ""
 
 #. [Name] [Visibility icon] boosted
-#: src/components/status.jsx:3613
+#: src/components/status.jsx:3619
 msgid "<0/> <1/> boosted"
 msgstr "<0/> <1/> boosted"
 
@@ -3634,28 +3671,28 @@ msgstr ""
 msgid "Failed to translate"
 msgstr ""
 
-#: src/compose.jsx:38
+#: src/compose.jsx:44
 msgid "Editing source status"
 msgstr ""
 
 #. placeholder {0}: replyToStatus.account?.acct || replyToStatus.account?.username
-#: src/compose.jsx:40
+#: src/compose.jsx:46
 msgid "Replying to @{0}"
 msgstr ""
 
-#: src/compose.jsx:68
+#: src/compose.jsx:74
 msgid "You may close this page now."
 msgstr ""
 
-#: src/compose.jsx:76
+#: src/compose.jsx:82
 msgid "Close window"
 msgstr ""
 
-#: src/compose.jsx:92
+#: src/compose.jsx:98
 msgid "Login required."
 msgstr "Login required."
 
-#: src/compose.jsx:96
+#: src/compose.jsx:102
 #: src/pages/annual-report.jsx:186
 #: src/pages/http-route.jsx:94
 #: src/pages/login.jsx:307
@@ -4185,32 +4222,32 @@ msgid "Marked as sensitive"
 msgstr "Marked as sensitive"
 
 #. placeholder {0}: e?.message || e
-#: src/pages/conversation-thread.jsx:73
+#: src/pages/conversation-thread.jsx:74
 msgid "Unable to like: {0}"
 msgstr "Unable to like: {0}"
 
-#: src/pages/conversation-thread.jsx:144
+#: src/pages/conversation-thread.jsx:145
 msgid "Share link"
 msgstr "Share link"
 
 #. placeholder {0}: node.count
-#: src/pages/conversation-thread.jsx:180
+#: src/pages/conversation-thread.jsx:181
 msgid "{0, plural, one {# more reply} other {# more replies}}"
 msgstr "{0, plural, one {# more reply} other {# more replies}}"
 
-#: src/pages/conversation-thread.jsx:196
-#: src/pages/conversation-thread.jsx:276
+#: src/pages/conversation-thread.jsx:197
+#: src/pages/conversation-thread.jsx:277
 msgid "Conversation"
 msgstr "Conversation"
 
-#: src/pages/conversation-thread.jsx:272
+#: src/pages/conversation-thread.jsx:273
 #: src/pages/dm-thread.jsx:120
 #: src/pages/dm-thread.jsx:121
 #: src/pages/status.jsx:1467
 msgid "Back"
 msgstr ""
 
-#: src/pages/conversation-thread.jsx:284
+#: src/pages/conversation-thread.jsx:285
 msgid "Unable to load this conversation."
 msgstr "Unable to load this conversation."
 
@@ -4218,28 +4255,28 @@ msgstr "Unable to load this conversation."
 #~ msgid "Conversations will appear here."
 #~ msgstr "Conversations will appear here."
 
-#: src/pages/conversations.jsx:48
+#: src/pages/conversations.jsx:49
 msgid "{images, plural, one {# image} other {# images}}"
 msgstr "{images, plural, one {# image} other {# images}}"
 
-#: src/pages/conversations.jsx:54
+#: src/pages/conversations.jsx:55
 msgid "{videos, plural, one {# video} other {# videos}}"
 msgstr "{videos, plural, one {# video} other {# videos}}"
 
-#: src/pages/conversations.jsx:60
+#: src/pages/conversations.jsx:61
 msgid "{others, plural, one {# attachment} other {# attachments}}"
 msgstr "{others, plural, one {# attachment} other {# attachments}}"
 
-#: src/pages/conversations.jsx:65
+#: src/pages/conversations.jsx:66
 msgid "Quoted post"
 msgstr "Quoted post"
 
-#: src/pages/conversations.jsx:70
+#: src/pages/conversations.jsx:71
 msgid "Link preview"
 msgstr "Link preview"
 
-#: src/pages/conversations.jsx:90
-#: src/pages/conversations.jsx:188
+#: src/pages/conversations.jsx:91
+#: src/pages/conversations.jsx:193
 #: src/pages/filters.jsx:31
 msgid "Conversations"
 msgstr ""
@@ -4249,49 +4286,53 @@ msgstr ""
 #~ msgid "{0, plural, one {# response} other {# responses}}"
 #~ msgstr "{0, plural, one {# response} other {# responses}}"
 
-#: src/pages/conversations.jsx:192
-msgid "New post"
-msgstr "New post"
-
 #: src/pages/conversations.jsx:196
 #~ msgid "{CONVERSATION_DAYS, plural, one {No replies or mentions in the last day.} other {No replies or mentions in the last # days.}}"
 #~ msgstr "{CONVERSATION_DAYS, plural, one {No replies or mentions in the last day.} other {No replies or mentions in the last # days.}}"
 
+#: src/pages/conversations.jsx:197
+msgid "New post"
+msgstr "New post"
+
 #. placeholder {0}: failed.join(', ')
 #: src/pages/conversations.jsx:210
-msgid "Couldn’t load: {0}"
-msgstr "Couldn’t load: {0}"
+#~ msgid "Couldn’t load: {0}"
+#~ msgstr "Couldn’t load: {0}"
 
-#: src/pages/conversations.jsx:216
+#: src/pages/conversations.jsx:215
+msgid "Couldn’t load:"
+msgstr "Couldn’t load:"
+
+#: src/pages/conversations.jsx:229
 msgid "Unable to load conversations."
 msgstr "Unable to load conversations."
 
 #. placeholder {0}: entry.responseCount
-#: src/pages/conversations.jsx:260
+#: src/pages/conversations.jsx:273
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# reply} other {# replies}}"
 
-#: src/pages/conversations.jsx:275
+#: src/pages/conversations.jsx:288
 msgid "{days, plural, one {No replies or mentions in the last day.} other {No replies or mentions in the last # days.}}"
 msgstr "{days, plural, one {No replies or mentions in the last day.} other {No replies or mentions in the last # days.}}"
 
-#: src/pages/conversations.jsx:292
+#: src/pages/conversations.jsx:305
 msgid "Show one more day"
 msgstr "Show one more day"
 
-#: src/pages/conversations.jsx:296
+#: src/pages/conversations.jsx:309
 msgid "No older replies or mentions."
 msgstr "No older replies or mentions."
 
-#: src/pages/conversations.jsx:325
+#: src/pages/conversations.jsx:338
 msgid "Full app opens today at {time}"
 msgstr "Full app opens today at {time}"
 
-#: src/pages/conversations.jsx:327
+#: src/pages/conversations.jsx:340
 msgid "Full app opens tomorrow at {time}"
 msgstr "Full app opens tomorrow at {time}"
 
-#: src/pages/conversations.jsx:328
+#: src/pages/conversations.jsx:341
 msgid "Full app opens {weekday} at {time}"
 msgstr "Full app opens {weekday} at {time}"
 
@@ -4563,41 +4604,41 @@ msgstr ""
 msgid "Unable to load posts."
 msgstr ""
 
-#: src/pages/foryou.jsx:53
+#: src/pages/foryou.jsx:54
 msgid "On your \"Always show\" list"
 msgstr "On your \"Always show\" list"
 
 #. placeholder {0}: reason.count
-#: src/pages/foryou.jsx:55
+#: src/pages/foryou.jsx:56
 msgid "{0, plural, one {Shared by # person you follow} other {Shared by # people you follow}}"
 msgstr "{0, plural, one {Shared by # person you follow} other {Shared by # people you follow}}"
 
-#: src/pages/foryou.jsx:62
+#: src/pages/foryou.jsx:63
 msgid "{likes} likes, from an account with {followers} followers"
 msgstr "{likes} likes, from an account with {followers} followers"
 
-#: src/pages/foryou.jsx:66
+#: src/pages/foryou.jsx:67
 msgid "{likes} likes"
 msgstr "{likes} likes"
 
-#: src/pages/foryou.jsx:69
+#: src/pages/foryou.jsx:70
 msgid "From someone you often reply to, boost or like"
 msgstr "From someone you often reply to, boost or like"
 
 #. placeholder {0}: reason.posts
-#: src/pages/foryou.jsx:71
+#: src/pages/foryou.jsx:72
 msgid "{0, plural, one {From a quiet poster: # post today} other {From a quiet poster: # posts today}}"
 msgstr "{0, plural, one {From a quiet poster: # post today} other {From a quiet poster: # posts today}}"
 
-#: src/pages/foryou.jsx:78
+#: src/pages/foryou.jsx:79
 msgid "{feed} feed, {likes} likes"
 msgstr "{feed} feed, {likes} likes"
 
-#: src/pages/foryou.jsx:82
+#: src/pages/foryou.jsx:83
 msgid "About {topics}"
 msgstr "About {topics}"
 
-#: src/pages/foryou.jsx:85
+#: src/pages/foryou.jsx:86
 msgid "A random post, to check the rules against chance"
 msgstr "A random post, to check the rules against chance"
 
@@ -4606,7 +4647,7 @@ msgid "✓ Not for me"
 msgstr "✓ Not for me"
 
 #: src/pages/foryou.jsx:170
-#: src/pages/foryou.jsx:575
+#: src/pages/foryou.jsx:594
 msgid "Not for me"
 msgstr "Not for me"
 
@@ -4635,75 +4676,75 @@ msgstr "Shown in an earlier digest"
 msgid "Not saved: {0}"
 msgstr "Not saved: {0}"
 
-#: src/pages/foryou.jsx:415
+#: src/pages/foryou.jsx:434
 msgid "Reload"
 msgstr "Reload"
 
-#: src/pages/foryou.jsx:427
+#: src/pages/foryou.jsx:446
 msgid "Failed to load: {error}"
 msgstr "Failed to load: {error}"
-
-#: src/pages/foryou.jsx:437
-msgid "Reading posts from your accounts and feeds…"
-msgstr "Reading posts from your accounts and feeds…"
-
-#: src/pages/foryou.jsx:445
-msgid "Your previous digest."
-msgstr "Your previous digest."
-
-#. placeholder {0}: new Date(digest.cutoff).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', })
-#: src/pages/foryou.jsx:449
-msgid "Posts since {0}."
-msgstr "Posts since {0}."
 
 #. placeholder {0}: s.instance
 #: src/pages/foryou.jsx:449
 #~ msgid "{0} not loaded. Log back in to this account to include it."
 #~ msgstr "{0} not loaded. Log back in to this account to include it."
 
-#: src/pages/foryou.jsx:461
+#: src/pages/foryou.jsx:456
+msgid "Reading posts from your accounts and feeds…"
+msgstr "Reading posts from your accounts and feeds…"
+
+#: src/pages/foryou.jsx:464
+msgid "Your previous digest."
+msgstr "Your previous digest."
+
+#. placeholder {0}: new Date(digest.cutoff).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', })
+#: src/pages/foryou.jsx:468
+msgid "Posts since {0}."
+msgstr "Posts since {0}."
+
+#: src/pages/foryou.jsx:480
 msgid "Posts from the last 24 hours."
 msgstr "Posts from the last 24 hours."
 
 #. placeholder {0}: s.instance
 #. placeholder {1}: s.failed
-#: src/pages/foryou.jsx:468
+#: src/pages/foryou.jsx:487
 msgid "{0} not loaded: {1}"
 msgstr "{0} not loaded: {1}"
 
-#: src/pages/foryou.jsx:481
+#: src/pages/foryou.jsx:500
 msgid "Nothing new since your last digest."
 msgstr "Nothing new since your last digest."
 
-#: src/pages/foryou.jsx:485
+#: src/pages/foryou.jsx:504
 msgid "Show the previous digest"
 msgstr "Show the previous digest"
 
-#: src/pages/foryou.jsx:532
+#: src/pages/foryou.jsx:551
 msgid "That's all for now."
 msgstr "That's all for now."
 
-#: src/pages/foryou.jsx:539
+#: src/pages/foryou.jsx:558
 msgid "Removed by filters:"
 msgstr "Removed by filters:"
 
-#: src/pages/foryou.jsx:550
+#: src/pages/foryou.jsx:569
 msgid "{instance}: {homeCount} home posts read, back {homeHours} h"
 msgstr "{instance}: {homeCount} home posts read, back {homeHours} h"
 
-#: src/pages/foryou.jsx:560
+#: src/pages/foryou.jsx:579
 msgid "How each rule is doing"
 msgstr "How each rule is doing"
 
-#: src/pages/foryou.jsx:566
+#: src/pages/foryou.jsx:585
 msgid "Rule"
 msgstr "Rule"
 
-#: src/pages/foryou.jsx:569
+#: src/pages/foryou.jsx:588
 msgid "Shown"
 msgstr "Shown"
 
-#: src/pages/foryou.jsx:572
+#: src/pages/foryou.jsx:591
 msgid "Interesting"
 msgstr "Interesting"
 

@@ -8,6 +8,7 @@ import Avatar from '../components/avatar';
 import FixedAccountsBanner from '../components/fixed-accounts-banner';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import RelativeTime from '../components/relative-time';
@@ -151,16 +152,20 @@ function Conversations() {
     );
     if (walks.current !== current) return;
 
-    const failedInstances = [];
+    // Each failed source with the error it threw, so the notice can say why
+    const failedSources = [];
     // A block body: the build's console stripping leaves an empty arrow body
     // otherwise, which does not parse.
     results.forEach((r, i) => {
       if (r.status !== 'rejected') return;
       console.error(r.reason);
-      failedInstances.push(current[i].instance);
+      failedSources.push({
+        instance: current[i].instance,
+        reason: r.reason,
+      });
     });
-    setFailed(failedInstances);
-    if (failedInstances.length === current.length) {
+    setFailed(failedSources);
+    if (failedSources.length === current.length) {
       setUIState('error');
       return;
     }
@@ -207,7 +212,15 @@ function Conversations() {
           <FixedAccountsBanner />
           {failed.length > 0 && (
             <p class="conversations-notice">
-              <Trans>Couldn’t load: {failed.join(', ')}</Trans>
+              <Trans>Couldn’t load:</Trans>{' '}
+              {failed.map(({ instance, reason }, i) => (
+                <span key={i}>
+                  {i > 0 && '; '}
+                  <b>{instance}</b>
+                  {' — '}
+                  <LoadError error={reason} />
+                </span>
+              ))}
             </p>
           )}
           {!entries ? (
