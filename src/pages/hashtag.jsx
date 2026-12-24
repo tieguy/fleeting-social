@@ -212,7 +212,7 @@ function Hashtags({ media: mediaView, columnMode, ...props }) {
               ? t`Login required to see posts from this server.`
               : t`No one has posted anything with this tag yet.`
         }
-        errorText={t`Unable to load posts with this tag`}
+        subject={t`posts with this tag`}
         fetchItems={fetchHashtags}
         checkForUpdates={checkForUpdates}
         useItemID

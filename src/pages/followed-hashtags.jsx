@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import { api } from '../utils/api';
@@ -14,6 +15,7 @@ function FollowedHashtags() {
   const { masto, instance } = api();
   useTitle(t`Followed Hashtags`, `/fh`);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
 
   const [followedHashtags, setFollowedHashtags] = useState([]);
   useEffect(() => {
@@ -25,6 +27,7 @@ function FollowedHashtags() {
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -83,7 +86,7 @@ function FollowedHashtags() {
             </p>
           ) : uiState === 'error' ? (
             <p class="ui-state">
-              <Trans>Unable to load followed hashtags.</Trans>
+              <LoadError subject={t`followed hashtags`} error={loadError} />
             </p>
           ) : (
             <p class="ui-state">

@@ -15,6 +15,7 @@ import NF from '../utils/nf';
 import store from '../utils/store';
 
 import Icon from './icon';
+import LoadError from './load-error';
 import Loader from './loader';
 
 const CUSTOM_EMOJIS_COUNT = 100;
@@ -120,6 +121,7 @@ function CustomEmojisModal({
 }) {
   const { t } = useLingui();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const customEmojisList = useRef([]);
   const [customEmojis, setCustomEmojis] = useState([]);
   const [customInstance, setCustomInstance] = useState(null);
@@ -139,6 +141,7 @@ function CustomEmojisModal({
         setCustomEmojis(emojis);
         setUIState('default');
       } catch (e) {
+        setLoadError(e);
         setUIState('error');
         console.error(e);
       }
@@ -363,7 +366,7 @@ function CustomEmojisModal({
                 {uiState === 'error' && (
                   <div class="ui-state">
                     <p>
-                      <Trans>Error loading custom emojis</Trans>
+                      <LoadError subject={t`custom emojis`} error={loadError} />
                     </p>
                   </div>
                 )}

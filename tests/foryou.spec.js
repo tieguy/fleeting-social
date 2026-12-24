@@ -12,6 +12,7 @@ import {
   ACCOUNT_B,
   ACCOUNT,
   AVATAR,
+  BSKY_ACCOUNT,
   BSKY_DID,
   BSKY_DID_2,
   CID,
@@ -586,13 +587,31 @@ test('an unpaired device sees "Unlock Fleeting"', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('a source that failed is named with its reason', async ({ page }) => {
+  // The Mastodon server answers; the Bluesky PDS does not
+  await seedAccounts(page, [ACCOUNT, BSKY_ACCOUNT]);
+  await page.route('https://bsky.social/**', (route) => route.abort());
+
+  await page.goto('/#/foryou');
+
+  await expect(page.locator('#foryou-page')).toContainText(
+    'Couldn’t load bsky.social — can’t reach the server, a network problem',
+    { timeout: 20_000 },
+  );
+  await expect(page.locator('#foryou-page')).not.toContainText(
+    'Couldn’t load instance-a.test',
+  );
+});
+
 test('a service that does not answer gives an error and a retry', async ({
   page,
 }) => {
   service.down = true;
   await seed(page);
   await page.goto('/#/foryou');
-  await expect(page.getByText(/Failed to load/)).toBeVisible();
+  await expect(page.locator('#foryou-page')).toContainText(
+    'Couldn’t load For You — the server has a problem (HTTP 502)',
+  );
   service.down = false;
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('.foryou-posts > li')).toHaveCount(3);

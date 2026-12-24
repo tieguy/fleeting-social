@@ -1,11 +1,13 @@
 import './foryou-lab.css';
 
+import { useLingui } from '@lingui/react/macro';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import { useSnapshot } from 'valtio';
 
 import DislikeReasons from '../components/dislike-reasons';
 import FixedAccountsBanner from '../components/fixed-accounts-banner';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import Status from '../components/status';
@@ -55,6 +57,7 @@ function fmt(n, digits = 2) {
 }
 
 function ForYouLab() {
+  const { t } = useLingui();
   useTitle('For You lab', '/_foryou-lab');
   const snapStates = useSnapshot(states);
   const { masto, instance } = api();
@@ -127,7 +130,7 @@ function ForYouLab() {
         });
       } catch (e) {
         console.error(e);
-        if (!cancelled) setError(String(e?.message || e));
+        if (!cancelled) setError(e);
       }
     })();
     return () => {
@@ -237,7 +240,9 @@ function ForYouLab() {
         <main>
           <FixedAccountsBanner />
           {error ? (
-            <p class="ui-state">Failed: {error}</p>
+            <p class="ui-state">
+              <LoadError subject={t`the lab`} error={error} />
+            </p>
           ) : !lab ? (
             <div class="ui-state">
               <Loader />
@@ -259,9 +264,8 @@ function ForYouLab() {
                 <ul class="lab-sources">
                   {lab.sources.map((s) =>
                     s.failed ? (
-                      <li key={s.instance} class="lab-failed">
-                        <b>{s.instance}</b>: not loaded ({s.failed}). Log back
-                        in to this account to include it.
+                      <li key={s.instance}>
+                        <LoadError subject={s.instance} error={s.error} />
                       </li>
                     ) : (
                       <li key={s.instance}>

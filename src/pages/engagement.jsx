@@ -6,6 +6,7 @@ import { useSnapshot } from 'valtio';
 
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import Status from '../components/status';
@@ -31,6 +32,7 @@ function Engagement({ columnMode }) {
   const snapStates = useSnapshot(states);
   const { masto, instance } = api();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [tally, setTally] = useState(null);
   const [reloadCount, reload] = useReducer((c) => c + 1, 0);
 
@@ -71,7 +73,10 @@ function Engagement({ columnMode }) {
         setUIState('default');
       } catch (e) {
         console.error(e);
-        if (!cancelled) setUIState('error');
+        if (!cancelled) {
+          setLoadError(e);
+          setUIState('error');
+        }
       }
     })();
     return () => {
@@ -111,7 +116,7 @@ function Engagement({ columnMode }) {
           {!tally ? (
             <p class="ui-state">
               {uiState === 'error' ? (
-                t`Unable to load engagement.`
+                <LoadError subject={t`engagement`} error={loadError} />
               ) : (
                 <Loader />
               )}
@@ -120,7 +125,7 @@ function Engagement({ columnMode }) {
             <>
               {uiState === 'error' && (
                 <p class="ui-state insignificant">
-                  <Trans>Unable to refresh engagement.</Trans>
+                  <LoadError subject={t`engagement`} error={loadError} />
                 </p>
               )}
               <ul class="engagement-summary">

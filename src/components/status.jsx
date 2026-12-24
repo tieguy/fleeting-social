@@ -73,6 +73,7 @@ import Icon from './icon';
 import LazyRender from './lazy-render';
 import LazyShazam from './lazy-shazam';
 import Link from './link';
+import LoadError from './load-error';
 import Loader from './loader';
 import MathBlock from './math-block';
 import Media, { isMediaCaptionLong } from './media';
@@ -3449,6 +3450,7 @@ function EditedAtModal({
 }) {
   const { t } = useLingui();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [editHistory, setEditHistory] = useState([]);
 
   useEffect(() => {
@@ -3461,6 +3463,7 @@ function EditedAtModal({
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -3479,7 +3482,7 @@ function EditedAtModal({
         </h2>
         {uiState === 'error' && (
           <p>
-            <Trans>Failed to load history</Trans>
+            <LoadError subject={t`edit history`} error={loadError} />
           </p>
         )}
         {uiState === 'loading' && (

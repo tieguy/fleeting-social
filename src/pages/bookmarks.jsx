@@ -26,7 +26,7 @@ function Bookmarks() {
       title={t`Bookmarks`}
       id="bookmarks"
       emptyText={t`No bookmarks yet. Go bookmark something!`}
-      errorText={t`Unable to load bookmarks.`}
+      subject={t`bookmarks`}
       instance={instance}
       fetchItems={fetchBookmarks}
     />

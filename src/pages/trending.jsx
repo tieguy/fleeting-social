@@ -449,7 +449,7 @@ function Trending({ columnMode, ...props }) {
       id="trending"
       instance={instance}
       emptyText={t`No trending posts.`}
-      errorText={t`Unable to load posts`}
+      subject={t`posts`}
       fetchItems={hasCurrentLink ? fetchLinkMentions : fetchTrends}
       checkForUpdates={hasCurrentLink ? undefined : checkForUpdates}
       checkForUpdatesInterval={5 * 60 * 1000} // 5 minutes

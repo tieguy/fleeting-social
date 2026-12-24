@@ -26,6 +26,7 @@ import useScrollFn from '../utils/useScrollFn';
 
 import Icon from './icon';
 import Link from './link';
+import LoadError from './load-error';
 import Loader from './loader';
 import NavMenu from './nav-menu';
 import Status from './status';
@@ -82,7 +83,8 @@ function Timeline2({
   id,
   instance,
   emptyText,
-  errorText,
+  // What this timeline loads, for the error when it fails
+  subject,
   useItemID,
   fetchItems = async () => {},
   checkForUpdates = async () => {},
@@ -113,6 +115,7 @@ function Timeline2({
 
   const loadStateRef = useRef();
   const [uiState, setUIState] = useState(hasCachedData ? 'default' : 'start');
+  const [loadError, setLoadError] = useState(null);
   const [showNewer, setShowNewer] = useState(
     (cachedData.current?.showNewer ?? false) || cacheAge > CACHE_AGE,
   );
@@ -354,6 +357,7 @@ function Timeline2({
           __BENCHMARK.end(`timeline-${id}-load`);
         } catch (e) {
           console.error(e);
+          setLoadError(e);
           setUIState('error');
         } finally {
           loadItems.cancel();
@@ -694,7 +698,7 @@ function Timeline2({
           )}
           {uiState === 'error' && (
             <p class="ui-state">
-              {errorText}
+              <LoadError subject={subject} error={loadError} />
               <br />
               <br />
               <button type="button" onClick={() => loadItems()}>

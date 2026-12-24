@@ -13,6 +13,7 @@ import useLocationChange from '../utils/useLocationChange';
 import AccountBlock from './account-block';
 import Icon from './icon';
 import Link from './link';
+import LoadError from './load-error';
 import Loader from './loader';
 import Status from './status';
 
@@ -29,6 +30,7 @@ export default function GenericAccounts({
   const snapStates = useSnapshot(states);
   ``;
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [showMore, setShowMore] = useState(false);
 
   useLocationChange(onClose);
@@ -113,6 +115,7 @@ export default function GenericAccounts({
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -233,7 +236,7 @@ export default function GenericAccounts({
           </p>
         ) : uiState === 'error' ? (
           <p class="ui-state">
-            <Trans>Error loading accounts</Trans>
+            <LoadError subject={t`accounts`} error={loadError} />
           </p>
         ) : (
           <p class="ui-state insignificant">

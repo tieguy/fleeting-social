@@ -40,6 +40,7 @@ import EmojiText from './emoji-text';
 import Endorsements from './endorsements';
 import Icon from './icon';
 import Link from './link';
+import LoadError from './load-error';
 import Menu2 from './menu2';
 import Modal from './modal';
 import RelatedActions from './related-actions';
@@ -140,6 +141,7 @@ function AccountInfo({
   });
   const { instance: currentInstance } = api();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const isString = typeof account === 'string';
   const [info, setInfo] = useState(isString ? null : account);
   const [reloadCount, reload] = useReducer((c) => c + 1, 0);
@@ -177,6 +179,7 @@ function AccountInfo({
       } catch (e) {
         console.error(e);
         setInfo(null);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -398,7 +401,7 @@ function AccountInfo({
         {uiState === 'error' && (
           <div class="ui-state">
             <p>
-              <Trans>Unable to load account.</Trans>
+              <LoadError subject={t`account`} error={loadError} />
             </p>
             {isString ? (
               <p>

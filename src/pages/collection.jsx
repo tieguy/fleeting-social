@@ -19,6 +19,7 @@ import CollectionManageAccounts from '../components/collection-manage-accounts';
 import EmojiText from '../components/emoji-text';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import MenuConfirm from '../components/menu-confirm';
 import MenuLink from '../components/menu-link';
@@ -88,6 +89,7 @@ function Collection() {
 
   const [showSensitiveContent, setShowSensitiveContent] = useState(false);
   const [uiState, setUIState] = useState('loading');
+  const [loadError, setLoadError] = useState(null);
   const [revoking, setRevoking] = useState(false);
   const [relationshipsMap, setRelationshipsMap] = useState({});
 
@@ -99,6 +101,7 @@ function Collection() {
         const result = await masto.v1.collections.$select(cid).fetch();
         if (aborted) return;
         if (!result) {
+          setLoadError(new Error('The server sent no collection'));
           setUIState('error');
           return;
         }
@@ -107,6 +110,7 @@ function Collection() {
       } catch (e) {
         if (aborted) return;
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -532,7 +536,7 @@ function Collection() {
               </p>
             ) : uiState === 'error' ? (
               <p class="ui-state">
-                <Trans>Unable to load collection.</Trans>
+                <LoadError subject={t`collection`} error={loadError} />
               </p>
             ) : (
               <>

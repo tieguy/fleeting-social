@@ -217,12 +217,13 @@ export async function loadCandidates(sources, { cutoff, log }) {
     } else {
       const { instance } = sources[i];
       const message = String(r.reason?.message || r.reason);
-      failed.push({ instance, failed: message });
+      failed.push({ instance, failed: message, error: r.reason });
       log(`${instance}: failed (${message}), skipped`);
     }
   });
   if (!loaded.length) {
-    throw new Error(failed.map((f) => f.failed).join('; '));
+    // The first source's error: LoadError words it
+    throw failed[0].error;
   }
   const removed = {};
   const pool = buildPool(

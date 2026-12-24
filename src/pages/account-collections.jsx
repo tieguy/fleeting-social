@@ -11,6 +11,7 @@ import CollectionAddEdit from '../components/collection-add-edit';
 import CollectionCard from '../components/collection-card';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import Modal from '../components/modal';
 import NavMenu from '../components/nav-menu';
@@ -80,6 +81,7 @@ function AccountCollections() {
 
   const [collections, setCollections] = useState([]);
   const [uiState, setUIState] = useState('loading');
+  const [loadError, setLoadError] = useState(null);
 
   const [showMore, setShowMore] = useState(false);
   const collectionsIterator = useRef();
@@ -118,6 +120,7 @@ function AccountCollections() {
     } catch (e) {
       if (reqId !== collectionsReqId.current) return;
       console.error(e);
+      setLoadError(e);
       setUIState('error');
     }
   };
@@ -253,7 +256,7 @@ function AccountCollections() {
             </p>
           ) : uiState === 'error' ? (
             <p class="ui-state insignificant">
-              <Trans>Unable to load collections.</Trans>
+              <LoadError subject={t`collections`} error={loadError} />
             </p>
           ) : !account ? (
             <p class="ui-state">

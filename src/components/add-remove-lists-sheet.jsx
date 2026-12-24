@@ -6,6 +6,7 @@ import { getLists } from '../utils/lists';
 
 import Icon from './icon';
 import ListAddEdit from './list-add-edit';
+import LoadError from './load-error';
 import Loader from './loader';
 import Modal from './modal';
 
@@ -13,6 +14,7 @@ function AddRemoveListsSheet({ accountID, onClose }) {
   const { t } = useLingui();
   const { masto } = api();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [lists, setLists] = useState([]);
   const [listsContainingAccount, setListsContainingAccount] = useState([]);
   const [reloadCount, reload] = useReducer((c) => c + 1, 0);
@@ -31,6 +33,7 @@ function AddRemoveListsSheet({ accountID, onClose }) {
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -107,7 +110,7 @@ function AddRemoveListsSheet({ accountID, onClose }) {
           </p>
         ) : uiState === 'error' ? (
           <p class="ui-state">
-            <Trans>Unable to load lists.</Trans>
+            <LoadError subject={t`lists`} error={loadError} />
           </p>
         ) : (
           <p class="ui-state">

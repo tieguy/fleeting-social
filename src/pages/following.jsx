@@ -238,7 +238,7 @@ function Following({ title, path, id, ...props }) {
       title={title || t({ id: 'following.title', message: 'Following' })}
       id={id || 'following'}
       emptyText={t`Nothing to see here.`}
-      errorText={t`Unable to load posts.`}
+      subject={t`posts`}
       instance={instance}
       fetchItems={fetchHome}
       checkForUpdates={checkForUpdates}

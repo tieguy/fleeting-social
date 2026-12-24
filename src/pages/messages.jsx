@@ -7,6 +7,7 @@ import { useSnapshot } from 'valtio';
 import Avatar from '../components/avatar';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import RelativeTime from '../components/relative-time';
@@ -39,7 +40,9 @@ function Messages() {
   const sourcesRef = useRef([]);
   const [conversations, setConversations] = useState([]);
   const [uiState, setUIState] = useState('default'); // default | loading | end | error
-  const [failedNetworks, setFailedNetworks] = useState([]);
+  const [loadError, setLoadError] = useState(null);
+  // The sources that failed, shown above the list
+  const [failedSources, setFailedSources] = useState([]);
   const seenRef = useRef(new Set());
 
   function makeIterator() {
@@ -55,19 +58,15 @@ function Messages() {
     );
   }
 
-  // Surface a source that couldn't load (e.g. a Bluesky account whose chat
-  // scope hasn't been granted yet) instead of silently dropping its network.
-  function updateFailedNetworks() {
+  // Surface a source that couldn't load, with the reason, instead of
+  // silently dropping its network
+  function updateFailedSources() {
     const streams = iteratorRef.current?.streams || [];
-    const failed = streams
-      .filter((s) => s.failed)
-      .map(
-        (s) =>
-          sourcesRef.current.find((src) => src.instance === s.instance)
-            ?.network,
-      )
-      .filter(Boolean);
-    setFailedNetworks([...new Set(failed)]);
+    setFailedSources(
+      streams
+        .filter((s) => s.error)
+        .map((s) => ({ instance: s.instance, error: s.error })),
+    );
   }
 
   async function loadMore(firstLoad) {
@@ -87,10 +86,11 @@ function Messages() {
         return true;
       });
       setConversations((prev) => (firstLoad ? fresh : [...prev, ...fresh]));
-      updateFailedNetworks();
+      updateFailedSources();
       setUIState(done ? 'end' : 'default');
     } catch (e) {
       console.error('Failed to load conversations', e);
+      setLoadError(e);
       setUIState('error');
     }
   }
@@ -116,13 +116,13 @@ function Messages() {
             <div class="header-side" />
           </div>
         </header>
-        {failedNetworks.includes('bluesky') && (
-          <p class="messages-notice">
-            <Icon icon="bluesky" size="s" alt="" />{' '}
-            <Trans>
-              Bluesky messages couldn’t load. Log in to your Bluesky account
-              again to grant direct-message access.
-            </Trans>
+        {failedSources.length > 0 && (
+          <p class="ui-state">
+            {failedSources.map(({ instance, error }) => (
+              <div>
+                <LoadError subject={instance} error={error} />
+              </div>
+            ))}
           </p>
         )}
         {conversations.length > 0 && (
@@ -195,7 +195,7 @@ function Messages() {
           {uiState === 'loading' && <Loader />}
           {uiState === 'error' && (
             <p class="ui-state">
-              <Trans>Couldn’t load messages.</Trans>{' '}
+              <LoadError subject={t`messages`} error={loadError} />{' '}
               <button type="button" class="plain" onClick={() => loadMore()}>
                 <Trans>Try again</Trans>
               </button>

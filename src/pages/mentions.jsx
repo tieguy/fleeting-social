@@ -256,7 +256,7 @@ function Mentions({ columnMode, ...props }) {
       title={t`Mentions`}
       id="mentions"
       emptyText={t`No one mentioned you :(`}
-      errorText={t`Unable to load mentions.`}
+      subject={t`mentions`}
       instance={instance}
       fetchItems={fetchItems}
       checkForUpdates={checkForUpdates}

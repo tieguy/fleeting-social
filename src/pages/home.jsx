@@ -10,6 +10,7 @@ import { useSnapshot } from 'valtio';
 import Columns from '../components/columns';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import Notification from '../components/notification';
 import { api } from '../utils/api';
@@ -111,9 +112,11 @@ function NotificationsLink() {
 const NOTIFICATIONS_DISPLAY_LIMIT = 5;
 const NOTIFICATIONS_MENU_LIMIT = 80;
 function NotificationsMenu({ anchorRef, state, onClose }) {
+  const { t } = useLingui();
   const { masto, instance } = api();
   const snapStates = useSnapshot(states);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
 
   // Other-network accounts' notifications merged in, same setting and pattern
   // as the notifications page and merged home timeline
@@ -219,6 +222,8 @@ function NotificationsMenu({ anchorRef, state, onClose }) {
         }
         setUIState('default');
       } catch (e) {
+        console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -296,7 +301,7 @@ function NotificationsMenu({ anchorRef, state, onClose }) {
             uiState === 'error' && (
               <div class="ui-state">
                 <p>
-                  <Trans>Unable to fetch notifications.</Trans>
+                  <LoadError subject={t`notifications`} error={loadError} />
                 </p>
                 <p>
                   <button type="button" onClick={loadNotifications}>

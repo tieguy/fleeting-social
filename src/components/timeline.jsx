@@ -32,6 +32,7 @@ import useScrollFn from '../utils/useScrollFn';
 
 import Icon from './icon';
 import Link from './link';
+import LoadError, { useLoadErrorText } from './load-error';
 import MediaPost from './media-post';
 import NavMenu from './nav-menu';
 import Status from './status';
@@ -226,7 +227,8 @@ function Timeline({
   id,
   instance,
   emptyText,
-  errorText,
+  // What this timeline loads, for the error when it fails
+  subject,
   useItemID, // use statusID instead of status object, assuming it's already in states
   boostsCarousel,
   fetchItems = () => {},
@@ -246,8 +248,10 @@ function Timeline({
   const { t } = useLingui();
   const snapStates = useSnapshot(states);
   const autoHideBars = snapStates.settings.autoHideBars;
+  const loadErrorText = useLoadErrorText();
   const [items, setItems] = useState([]);
   const [uiState, setUIState] = useState('start');
+  const [loadError, setLoadError] = useState(null);
   const [showMore, setShowMore] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -314,9 +318,10 @@ function Timeline({
           __BENCHMARK.end(`timeline-${id}-load`);
         } catch (e) {
           console.error(e);
+          setLoadError(e);
           setUIState('error');
-          if (firstLoad && !items.length && errorText) {
-            showToast(errorText);
+          if (firstLoad && !items.length) {
+            showToast(loadErrorText(subject, e));
           }
         } finally {
           loadItems.cancel();
@@ -656,7 +661,7 @@ function Timeline({
           )}
           {uiState === 'error' && (
             <p class="ui-state">
-              {errorText}
+              <LoadError subject={subject} error={loadError} />
               <br />
               <br />
               <button type="button" onClick={() => loadItems(!items.length)}>

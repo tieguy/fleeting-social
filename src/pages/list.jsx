@@ -114,7 +114,7 @@ function List(props) {
         title={list.title}
         id="list"
         emptyText={t`Nothing yet.`}
-        errorText={t`Unable to load posts.`}
+        subject={t`posts`}
         instance={instance}
         fetchItems={fetchList}
         checkForUpdates={checkForUpdates}

@@ -19,6 +19,7 @@ import yearInPostsUrl from '../assets/features/year-in-posts.png';
 
 import Icon from '../components/icon';
 import Link from '../components/link';
+import { useLoadErrorText } from '../components/load-error';
 import Loader from '../components/loader';
 import MenuConfirm from '../components/menu-confirm';
 import Menu2 from '../components/menu2';
@@ -105,7 +106,8 @@ function getMonth(month) {
 const SEARCH_RESULT_PAGE_SIZE = 30;
 
 function YearInPosts() {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
+  const loadErrorText = useLoadErrorText();
   const [searchParams, setSearchParams] = useSearchParams();
   const yearParam = searchParams.get('year');
   const monthParam = searchParams.get('month');
@@ -214,7 +216,7 @@ function YearInPosts() {
       } catch (error) {
         setUIState('error');
         console.error('Failed to generate year posts:', error);
-        showToast('Unable to generate year posts. Please try again.');
+        showToast(loadErrorText(t`year posts`, error));
       } finally {
         if (uiState === 'generating') {
           setUIState('default');
@@ -232,8 +234,8 @@ function YearInPosts() {
       setSearchParams({ year });
     } catch (e) {
       setUIState('error');
-      console.error('Failed to regenerate year posts:', error);
-      showToast('Unable to regenerate year posts. Please try again.');
+      console.error('Failed to regenerate year posts:', e);
+      showToast(loadErrorText(t`year posts`, e));
     } finally {
       if (uiState === 'generating') {
         setUIState('default');

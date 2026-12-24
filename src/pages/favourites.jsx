@@ -26,7 +26,7 @@ function Favourites() {
       title={t`Likes`}
       id="favourites"
       emptyText={t`No likes yet. Go like something!`}
-      errorText={t`Unable to load likes.`}
+      subject={t`likes`}
       instance={instance}
       fetchItems={fetchFavourites}
     />

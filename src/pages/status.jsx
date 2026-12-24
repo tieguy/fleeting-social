@@ -24,6 +24,7 @@ import Avatar from '../components/avatar';
 import EditHistoryControls from '../components/edit-history-controls';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError, { useLoadErrorText } from '../components/load-error';
 import Loader from '../components/loader';
 import { getSafeViewTransitionName } from '../components/media';
 import MediaModal from '../components/media-modal';
@@ -82,6 +83,7 @@ import { ThreadCountContext } from '../utils/thread-count-context';
 
 function StatusPage(params) {
   const { t } = useLingui();
+  const loadErrorText = useLoadErrorText();
   const { id } = params;
   const { masto, instance } = api({ instance: params.instance });
   const snapStates = useSnapshot(states);
@@ -153,7 +155,7 @@ function StatusPage(params) {
           setHeroStatus(status);
         } catch (err) {
           console.error(err);
-          alert(t`Unable to load post.`);
+          alert(loadErrorText(t`post`, err));
           location.hash = closeLink;
         }
       })();
@@ -348,6 +350,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
   const snapStates = useSnapshot(states);
   const [statuses, setStatuses] = useState([]);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const heroStatusRef = useRef();
   const sKey = statusKey(id, instance);
   const totalDescendants = useRef(0);
@@ -625,6 +628,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
           });
         } catch (e) {
           console.error(e);
+          setLoadError(e);
           setUIState('error');
           return;
         }
@@ -671,6 +675,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
         threadifyStatus(heroStatus, instance);
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -1267,7 +1272,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
             !!heroStatus?.repliesCount &&
             !hasDescendants && (
               <div class="status-error">
-                <Trans>Unable to load replies.</Trans>
+                <LoadError subject={t`replies`} error={loadError} />
                 <br />
                 <button
                   type="button"
@@ -1743,7 +1748,7 @@ function StatusThread({ id, closeLink = '/', instance: propInstance }) {
             )}
             {uiState === 'error' && (
               <p class="ui-state">
-                <Trans>Unable to load post</Trans>
+                <LoadError subject={t`post`} error={loadError} />
                 <br />
                 <br />
                 <button

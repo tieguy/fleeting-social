@@ -127,7 +127,7 @@ function Public({ local, columnMode, ...props }) {
             ? t`Login required to see posts from this server.`
             : t`No one has posted anything yet.`
       }
-      errorText={t`Unable to load posts`}
+      subject={t`posts`}
       fetchItems={fetchPublic}
       checkForUpdates={checkForUpdates}
       useItemID

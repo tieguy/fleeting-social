@@ -21,6 +21,7 @@ import AccountBlock from '../components/account-block';
 import FollowRequestButtons from '../components/follow-request-buttons';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import Modal from '../components/modal';
 import NavMenu from '../components/nav-menu';
@@ -149,6 +150,7 @@ function Notifications({ columnMode }) {
   const { masto, instance } = api();
   const snapStates = useSnapshot(states);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [searchParams] = columnMode ? [emptySearchParams] : useSearchParams();
   const notificationID = searchParams.get('id');
   const notificationAccessToken = searchParams.get('access_token');
@@ -486,6 +488,7 @@ function Notifications({ columnMode }) {
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -1136,7 +1139,7 @@ function Notifications({ columnMode }) {
             )}
             {uiState === 'error' && (
               <p class="ui-state">
-                <Trans>Unable to load notifications</Trans>
+                <LoadError subject={t`notifications`} error={loadError} />
                 <br />
                 <br />
                 <button type="button" onClick={() => loadNotifications(true)}>

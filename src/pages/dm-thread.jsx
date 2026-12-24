@@ -7,6 +7,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Avatar from '../components/avatar';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import RelativeTime from '../components/relative-time';
 import { getCachedConversation, getDMClientForInstance } from '../utils/dm';
@@ -26,6 +27,7 @@ function DMThread() {
   );
   const [messages, setMessages] = useState([]);
   const [uiState, setUIState] = useState('loading'); // loading | default | error
+  const [loadError, setLoadError] = useState(null);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const bottomRef = useRef(null);
@@ -73,6 +75,7 @@ function DMThread() {
       source.markRead(convo).catch(() => {});
     } catch (e) {
       console.error('Failed to load messages', e);
+      setLoadError(e);
       setUIState('error');
     }
   }
@@ -166,7 +169,7 @@ function DMThread() {
           {uiState === 'loading' && <Loader />}
           {uiState === 'error' && (
             <p class="ui-state">
-              <Trans>Couldn’t load this conversation.</Trans>{' '}
+              <LoadError subject={t`this conversation`} error={loadError} />{' '}
               <button type="button" class="plain" onClick={load}>
                 <Trans>Try again</Trans>
               </button>

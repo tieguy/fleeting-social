@@ -6,7 +6,8 @@
 //
 // Returned object: { next(limit) → { done, value: [statuses] } }
 // Every emitted status is stamped with `_instance` so callers can
-// save/render it under the right account/instance.
+// save/render it under the right account/instance. A source that fails is
+// kept on `streams[i].error`, for its page to show.
 
 export function createMergedTimelineIterator(sources) {
   const streams = sources.map((source) => ({
@@ -36,6 +37,7 @@ export function createMergedTimelineIterator(sources) {
           console.error('Merged timeline source failed', s.instance, e);
           s.done = true;
           s.failed = true;
+          s.error = e;
         }
       }),
     );

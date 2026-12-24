@@ -7,6 +7,7 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import { createBlueskyClient } from './bluesky/client';
+import { ServiceError } from './fleeting-service';
 import { classifyLoadError } from './load-error';
 
 // What masto.js throws for an HTTP error whose JSON body is { error }
@@ -173,6 +174,20 @@ describe('classifyLoadError', () => {
       'unknown',
       null,
       'No Bluesky session for this account',
+    ],
+    [
+      'the Fleeting service answering 503',
+      new ServiceError('server error', 503),
+      'server',
+      503,
+      'server error',
+    ],
+    [
+      'the Fleeting service not answering',
+      new ServiceError('The Fleeting service cannot be reached'),
+      'unknown',
+      null,
+      'The Fleeting service cannot be reached',
     ],
   ])('%s', (_, error, kind, status, detail) => {
     expect(classifyLoadError(error)).toEqual({ kind, status, detail });

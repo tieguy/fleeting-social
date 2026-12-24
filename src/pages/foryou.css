@@ -6,10 +6,6 @@
     p {
       margin: 8px 0;
     }
-
-    .foryou-failed {
-      color: var(--red-color);
-    }
   }
 
   .foryou-posts {

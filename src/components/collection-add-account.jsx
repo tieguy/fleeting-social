@@ -11,6 +11,7 @@ import showToast from '../utils/show-toast';
 
 import AccountBlock from './account-block';
 import Icon from './icon';
+import LoadError from './load-error';
 import Loader from './loader';
 
 function getAccountGroup(account, relationship) {
@@ -33,6 +34,7 @@ function CollectionAddAccount({
   const { t } = useLingui();
   const { masto } = api({ instance });
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [accounts, setAccounts] = useState([]);
   const [relationshipsMap, setRelationshipsMap] = useState({});
   const [addingIds, setAddingIds] = useState(new Set());
@@ -62,6 +64,7 @@ function CollectionAddAccount({
         loadRelationships(accounts);
         setUIState('default');
       } catch (e) {
+        setLoadError(e);
         setUIState('error');
         console.error(e);
       }
@@ -217,7 +220,7 @@ function CollectionAddAccount({
         ) : uiState === 'error' ? (
           <div class="ui-state">
             <p>
-              <Trans>Error loading accounts</Trans>
+              <LoadError subject={t`accounts`} error={loadError} />
             </p>
           </div>
         ) : null}

@@ -67,6 +67,16 @@ export function classifyLoadError(error) {
     };
   }
 
+  // Any other error that carries an HTTP status, such as the Fleeting
+  // service's ServiceError
+  if (typeof error?.status === 'number') {
+    return {
+      kind: kindFor(error.status),
+      status: error.status,
+      detail: text(error.message),
+    };
+  }
+
   if (noAnswer(error)) return { kind: 'network', status: null, detail: null };
   if (error?.name === 'MastoTimeoutError') {
     return { kind: 'timeout', status: null, detail: null };

@@ -8,6 +8,7 @@ import { fetchRelationships } from '../utils/relationships';
 
 import AccountBlock from './account-block';
 import Icon from './icon';
+import LoadError from './load-error';
 import Loader from './loader';
 
 function MentionModal({
@@ -18,6 +19,7 @@ function MentionModal({
   const { t } = useLingui();
   const { masto } = api();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [accounts, setAccounts] = useState([]);
   const [relationshipsMap, setRelationshipsMap] = useState({});
 
@@ -48,6 +50,7 @@ function MentionModal({
         loadRelationships(accounts);
         setUIState('default');
       } catch (e) {
+        setLoadError(e);
         setUIState('error');
         console.error(e);
       }
@@ -231,7 +234,7 @@ function MentionModal({
         ) : uiState === 'error' ? (
           <div class="ui-state">
             <p>
-              <Trans>Error loading accounts</Trans>
+              <LoadError subject={t`accounts`} error={loadError} />
             </p>
           </div>
         ) : null}

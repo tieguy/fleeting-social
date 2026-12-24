@@ -5,6 +5,7 @@ import { useDebouncedCallback } from 'use-debounce';
 import poweredByGiphyURL from '../assets/powered-by-giphy.svg';
 
 import Icon from './icon';
+import LoadError from './load-error';
 import Loader from './loader';
 
 const { FLEETING_GIPHY_API_KEY: GIPHY_API_KEY } = import.meta.env;
@@ -14,6 +15,7 @@ const GIFS_PER_PAGE = 20;
 function GIFPickerModal({ onClose = () => {}, onSelect = () => {} }) {
   const { i18n, t } = useLingui();
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [results, setResults] = useState([]);
   const formRef = useRef(null);
   const qRef = useRef(null);
@@ -50,6 +52,7 @@ function GIFPickerModal({ onClose = () => {}, onSelect = () => {} }) {
         setResults(response);
         setUIState('results');
       } catch (e) {
+        setLoadError(e);
         setUIState('error');
         console.error(e);
       }
@@ -240,7 +243,7 @@ function GIFPickerModal({ onClose = () => {}, onSelect = () => {} }) {
         {uiState === 'error' && (
           <div class="ui-state">
             <p>
-              <Trans>Error loading GIFs</Trans>
+              <LoadError subject={t`GIFs`} error={loadError} />
             </p>
           </div>
         )}

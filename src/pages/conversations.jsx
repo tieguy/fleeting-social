@@ -210,27 +210,19 @@ function Conversations() {
         </header>
         <main>
           <FixedAccountsBanner />
+          {/* One line per failed source. When every source failed, this
+              says so and there is nothing else to show */}
           {failed.length > 0 && (
-            <p class="conversations-notice">
-              <Trans>Couldn’t load:</Trans>{' '}
-              {failed.map(({ instance, reason }, i) => (
-                <span key={i}>
-                  {i > 0 && '; '}
-                  <b>{instance}</b>
-                  {' — '}
-                  <LoadError error={reason} />
-                </span>
+            <p class="ui-state">
+              {failed.map(({ instance, reason }) => (
+                <div>
+                  <LoadError subject={instance} error={reason} />
+                </div>
               ))}
             </p>
           )}
           {!entries ? (
-            <p class="ui-state">
-              {uiState === 'error' ? (
-                t`Unable to load conversations.`
-              ) : (
-                <Loader />
-              )}
-            </p>
+            <p class="ui-state">{uiState === 'error' ? null : <Loader />}</p>
           ) : entries.length ? (
             <ul class="conversations">
               {entries.map((entry) => {

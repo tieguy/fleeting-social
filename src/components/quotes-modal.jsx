@@ -7,6 +7,7 @@ import { api } from '../utils/api';
 
 import Icon from './icon';
 import Link from './link';
+import LoadError from './load-error';
 import Loader from './loader';
 import Status from './status';
 
@@ -25,6 +26,7 @@ export default function QuotesModal({
 
   const [posts, setPosts] = useState([]);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [showMore, setShowMore] = useState(false);
 
   const quotesIterator = useRef();
@@ -63,6 +65,7 @@ export default function QuotesModal({
         setUIState('default');
       } catch (e) {
         console.error('Error loading quotes:', e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -151,7 +154,7 @@ export default function QuotesModal({
           </p>
         ) : uiState === 'error' ? (
           <p class="ui-state">
-            <Trans>Error loading quotes</Trans>
+            <LoadError subject={t`quotes`} error={loadError} />
           </p>
         ) : (
           <p class="ui-state insignificant">

@@ -19,6 +19,7 @@ import AccountInfoMini from '../components/account-info-mini';
 import EmojiText from '../components/emoji-text';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import { useLoadErrorText } from '../components/load-error';
 import Menu2 from '../components/menu2';
 import Timeline from '../components/timeline';
 import { api } from '../utils/api';
@@ -53,6 +54,7 @@ const supportsInputMonth = mem(() => {
 
 function AccountStatuses({ columnMode, ...props }) {
   const { i18n, t } = useLingui();
+  const loadErrorText = useLoadErrorText();
   const snapStates = useSnapshot(states);
   const { id, ...params } = columnMode ? { id: props.id } : useParams();
 
@@ -668,7 +670,7 @@ function AccountStatuses({ columnMode, ...props }) {
         id="account-statuses"
         instance={instance}
         emptyText={t`Nothing to see here yet.`}
-        errorText={t`Unable to load posts`}
+        subject={t`posts`}
         fetchItems={fetchAccountStatuses}
         useItemID
         view={media || mediaFirst ? 'media' : undefined}
@@ -709,7 +711,7 @@ function AccountStatuses({ columnMode, ...props }) {
                     location.hash = `/${accountInstance}/a/${id}`;
                   } catch (e) {
                     console.error(e);
-                    alert(t`Unable to fetch account info`);
+                    alert(loadErrorText(t`account info`, e));
                   }
                 })();
               }}
@@ -739,7 +741,7 @@ function AccountStatuses({ columnMode, ...props }) {
                       location.hash = `/${currentInstance}/a/${id}`;
                     } catch (e) {
                       console.error(e);
-                      alert(t`Unable to fetch account info`);
+                      alert(loadErrorText(t`account info`, e));
                     }
                   })();
                 }}

@@ -7,6 +7,7 @@ import Icon from '../components/icon';
 import Link from '../components/link';
 import ListAddEdit from '../components/list-add-edit';
 import ListExclusiveBadge from '../components/list-exclusive-badge';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import Modal from '../components/modal';
 import NavMenu from '../components/nav-menu';
@@ -17,6 +18,7 @@ function Lists() {
   const { t } = useLingui();
   useTitle(t`Lists`, `/l`);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
 
   const [reloadCount, reload] = useReducer((c) => c + 1, 0);
   const [lists, setLists] = useState([]);
@@ -30,6 +32,7 @@ function Lists() {
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -128,7 +131,7 @@ function Lists() {
             </p>
           ) : uiState === 'error' ? (
             <p class="ui-state">
-              <Trans>Unable to load lists.</Trans>
+              <LoadError subject={t`lists`} error={loadError} />
             </p>
           ) : (
             <p class="ui-state">

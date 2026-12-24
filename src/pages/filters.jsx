@@ -6,6 +6,7 @@ import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import MenuConfirm from '../components/menu-confirm';
 import Modal from '../components/modal';
@@ -59,6 +60,7 @@ function Filters() {
   const { masto } = api();
   useTitle(t`Filters`, `/ft`);
   const [uiState, setUIState] = useState('default');
+  const [loadError, setLoadError] = useState(null);
   const [showFiltersAddEditModal, setShowFiltersAddEditModal] = useState(false);
   const [showSyncModal, setShowSyncModal] = useState(false);
   const canSync = getOtherNetworkAccounts().length > 0;
@@ -81,6 +83,7 @@ function Filters() {
         setUIState('default');
       } catch (e) {
         console.error(e);
+        setLoadError(e);
         setUIState('error');
       }
     })();
@@ -182,7 +185,7 @@ function Filters() {
             </p>
           ) : uiState === 'error' ? (
             <p class="ui-state">
-              <Trans>Unable to load filters.</Trans>
+              <LoadError subject={t`filters`} error={loadError} />
             </p>
           ) : (
             <p class="ui-state">

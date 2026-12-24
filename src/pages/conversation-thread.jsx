@@ -8,6 +8,7 @@ import { useSnapshot } from 'valtio';
 import Icon from '../components/icon';
 import InertLinks from '../components/inert-links';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import Status from '../components/status';
 import { api } from '../utils/api';
@@ -199,6 +200,7 @@ function ConversationThread() {
   const snapStates = useSnapshot(states);
   const { masto } = api({ instance });
   const [uiState, setUIState] = useState('loading');
+  const [loadError, setLoadError] = useState(null);
   const [thread, setThread] = useState(null);
   const [expanded, setExpanded] = useState(() => new Set());
   const focusedRef = useRef(false);
@@ -232,7 +234,10 @@ function ConversationThread() {
         setUIState('default');
       } catch (e) {
         console.error(e);
-        if (!cancelled) setUIState('error');
+        if (!cancelled) {
+          setLoadError(e);
+          setUIState('error');
+        }
       }
     })();
     return () => {
@@ -282,7 +287,7 @@ function ConversationThread() {
         <main>
           {uiState === 'error' && !thread ? (
             <p class="ui-state">
-              <Trans>Unable to load this conversation.</Trans>
+              <LoadError subject={t`this conversation`} error={loadError} />
             </p>
           ) : !thread ? (
             <p class="ui-state">

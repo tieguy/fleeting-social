@@ -12,6 +12,7 @@ import DislikeReasons from '../components/dislike-reasons';
 import FixedAccountsBanner from '../components/fixed-accounts-banner';
 import Icon from '../components/icon';
 import Link from '../components/link';
+import LoadError from '../components/load-error';
 import Loader from '../components/loader';
 import NavMenu from '../components/nav-menu';
 import ServiceUnlock from '../components/service-unlock';
@@ -284,7 +285,7 @@ function ForYou() {
         console.error(e);
         if (cancelled) return;
         if (e instanceof ServiceUnpairedError) setUnpaired(e);
-        else setError(String(e?.message || e));
+        else setError(e);
       }
     })();
     return () => {
@@ -443,7 +444,7 @@ function ForYou() {
           ) : error ? (
             <div class="ui-state">
               <p>
-                <Trans>Failed to load: {error}</Trans>
+                <LoadError subject={t`For You`} error={error} />
               </p>
               <button type="button" onClick={reload}>
                 <Trans>Try again</Trans>
@@ -483,10 +484,8 @@ function ForYou() {
                 {digest.sources
                   .filter((s) => s.failed)
                   .map((s) => (
-                    <p key={s.instance} class="foryou-failed">
-                      <Trans>
-                        {s.instance} not loaded: {s.failed}
-                      </Trans>
+                    <p key={s.instance}>
+                      <LoadError subject={s.instance} error={s.error} />
                     </p>
                   ))}
               </section>
